@@ -1,0 +1,248 @@
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --muted: #9aa4ad;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+.app-root {
+  background: #fafafa;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+}
+
+.desktop-warning {
+  display: none;
+  max-width: 420px;
+  width: 100%;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 8px;
+  background: #fff3cd;
+  color: #856404;
+  text-align: center;
+}
+
+.mobile-only {
+  max-width: 420px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .mobile-only { display: none; }
+  .desktop-warning { display: block; }
+}
+
+/* Topbar */
+.topbar {
+  padding: 8px 4px;
+  display: flex;
+  align-items: center;
+}
+.app-title {
+  font-size: 20px;
+  margin: 0;
+}
+
+/* Story thumbnails */
+.story-list-wrap {
+  padding: 8px 4px;
+  overflow: hidden;
+}
+.story-list {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Story ring styles */
+.story-thumb {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Unseen story ring (Instagram-style gradient) */
+.story-thumb.unseen {
+  background: conic-gradient(
+    from 0deg,
+    #feda75,
+    #fa7e1e,
+    #d62976,
+    #962fbf,
+    #4f5bd5,
+    #feda75
+  );
+}
+
+/* Seen story ring (muted gray) */
+.story-thumb.seen {
+  background: #d1d5db;
+}
+
+.story-thumb-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #fff;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-thumb-inner img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+}
+
+/* Viewer Overlay */
+.viewer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0,0,0,0.95);
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+
+/* Topbar close */
+.viewer-topbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px;
+}
+.close-btn {
+  background: rgba(255,255,255,0.08);
+  border: none;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Progress bars */
+.progress-container {
+  display: flex;
+  gap: 4px;
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+}
+.progress-bar {
+  flex: 1;
+  height: 3px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: #fff;
+  transition: width 0.1s linear;
+}
+.progress-bar-fill.filled {
+  width: 100%;
+}
+
+/* Viewer content */
+.viewer-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: #000;
+  overflow: hidden;
+}
+
+/* Spinner */
+.viewer-spinner {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.spinner {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 4px solid rgba(255,255,255,0.2);
+  border-top-color: #fff;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Image fade-in */
+.viewer-image {
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: 12px;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(0.98);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  position: absolute;
+}
+.viewer-image.loaded {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Footer */
+.viewer-footer {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  align-items: center;
+}
+
+/* Like button */
+.liked-icon {
+  font-size: 24px;
+  color: #fff;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.liked-icon.fa-solid {
+  color: #ff3040;
+  transform: scale(1.2);
+}
+.liked-icon:hover {
+  transform: scale(1.2);
+}
+
+/* Message input */
+.message-box {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 24px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  font-size: 14px;
+}
